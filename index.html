@@ -36,15 +36,16 @@
       --bg-card: #111827;
       --text-main: #F8FAFC;
       --text-muted: #94A3B8;
-      --glass-bg: rgba(15, 23, 42, 0.76);
+      --glass-bg: rgba(15, 23, 42, 0.78);
       --glass-border: rgba(234, 88, 12, 0.28);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
-    body { overflow-x: hidden; background: radial-gradient(circle at 14% 16%, rgba(234, 88, 12, 0.22), transparent 44%), radial-gradient(circle at 86% 24%, rgba(30, 41, 59, 0.75), transparent 48%), var(--bg-dark); }
+    body { overflow-x: hidden; padding-bottom: 5.5rem; background: radial-gradient(circle at 14% 16%, rgba(234, 88, 12, 0.22), transparent 44%), radial-gradient(circle at 86% 24%, rgba(30, 41, 59, 0.75), transparent 48%), var(--bg-dark); }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; height: auto; display: block; }
+    svg.ico { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
 
     /* Container & Layout */
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
@@ -67,7 +68,7 @@
       border-radius: 1rem;
     }
     .glass-accent {
-      background: linear-gradient(145deg, rgba(234, 88, 12, 0.22), rgba(15, 23, 42, 0.92));
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.24), rgba(15, 23, 42, 0.94));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
@@ -80,7 +81,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.5rem;
+      padding: 0.85rem 1.45rem;
       border-radius: 0.75rem;
       font-weight: 700;
       font-size: 0.95rem;
@@ -95,6 +96,11 @@
       box-shadow: 0 8px 24px rgba(234, 88, 12, 0.38);
     }
     .btn-orange:hover { box-shadow: 0 12px 28px rgba(234, 88, 12, 0.55); }
+    .btn-wa {
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+    }
     .btn-slate {
       background: linear-gradient(135deg, #1E293B, var(--slate-dark));
       color: #FFFFFF;
@@ -111,27 +117,29 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(8, 12, 22, 0.9);
+      background: rgba(8, 12, 22, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; gap: 1rem; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 0; gap: 1rem; }
     .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .brand-badge {
-      width: 40px; height: 40px; border-radius: 0.65rem;
-      background: linear-gradient(135deg, var(--safety-orange), var(--slate-dark));
-      border: 1px solid rgba(251, 146, 60, 0.55);
+    .brand-logo-wrap {
+      width: 44px; height: 44px; border-radius: 0.65rem;
+      background: #FFFFFF;
+      border: 2px solid rgba(251, 146, 60, 0.75);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; color: #fff; font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45);
+      padding: 0.2rem; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+      flex-shrink: 0;
     }
-    .nav-links { display: none; gap: 1.5rem; font-size: 0.9rem; color: #CBD5E1; font-weight: 500; }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-links { display: none; gap: 1.4rem; font-size: 0.9rem; color: #CBD5E1; font-weight: 500; }
     .nav-links a:hover { color: var(--safety-orange-light); }
     @media (min-width: 768px) { .nav-links { display: flex; } }
 
     /* Hero with WebP Background & Overlay */
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 4.5rem 0 5.5rem;
       position: relative;
       background-color: var(--bg-dark);
       background-image:
@@ -144,19 +152,19 @@
     .badge-pill {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.4rem 0.9rem; border-radius: 999px;
-      background: rgba(234, 88, 12, 0.16);
-      border: 1px solid rgba(234, 88, 12, 0.48);
+      background: rgba(234, 88, 12, 0.18);
+      border: 1px solid rgba(234, 88, 12, 0.5);
       color: var(--safety-orange-light); font-size: 0.8rem; font-weight: 700;
       margin-bottom: 1.25rem;
     }
     .hero h1 { font-size: clamp(2rem, 4.5vw, 3.35rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
     .text-gradient { background: linear-gradient(90deg, #FFFFFF 0%, #FDBA74 52%, var(--safety-orange) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 1.05rem; color: #E2E8F0; max-width: 700px; margin-bottom: 1.75rem; }
+    .hero p { font-size: 1.05rem; color: #E2E8F0; max-width: 720px; margin-bottom: 1.75rem; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2rem; }
     .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
     @media (min-width: 768px) { .stat-row { grid-template-columns: repeat(4, 1fr); } }
     .stat-card { padding: 1.1rem; text-align: center; }
-    .stat-val { font-size: 1.4rem; font-weight: 900; color: var(--safety-orange-light); }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--safety-orange-light); }
     .stat-lbl { font-size: 0.8rem; color: #CBD5E1; margin-top: 0.2rem; }
 
     /* Cards & Typography */
@@ -170,7 +178,7 @@
       width: 44px; height: 44px; border-radius: 0.75rem;
       background: rgba(234, 88, 12, 0.18); border: 1px solid rgba(234, 88, 12, 0.45);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1rem; font-size: 1.25rem;
+      margin-bottom: 1rem; color: var(--safety-orange-light);
     }
 
     /* Pillar Card Images (4:3 WebP) */
@@ -179,7 +187,18 @@
     .pillar-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.35s ease; }
     .pillar-card:hover .pillar-thumb img { transform: scale(1.05); }
     .pillar-badge { position: absolute; top: 0.7rem; left: 0.7rem; background: rgba(8, 12, 22, 0.88); border: 1px solid rgba(234, 88, 12, 0.6); color: var(--safety-orange-light); font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; }
-    .pillar-body { padding: 1.35rem 1.5rem 1.5rem; flex: 1; }
+    .pillar-body { padding: 1.35rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; }
+    .pillar-link-wa { font-size: 0.86rem; font-weight: 700; color: var(--safety-orange-light); display: inline-flex; align-items: center; gap: 0.35rem; }
+    .pillar-link-wa:hover { text-decoration: underline; }
+
+    /* Official Channels Strip */
+    .channel-list { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
+    .channel-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.55rem 0.95rem; border-radius: 0.65rem; font-size: 0.88rem; font-weight: 600;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 146, 60, 0.35); color: #F8FAFC;
+    }
+    .channel-pill:hover { border-color: var(--safety-orange); color: var(--safety-orange-light); }
 
     /* Table */
     .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
@@ -195,7 +214,7 @@
     .faq-item.open .faq-a { display: block; }
     .voice-btn {
       background: rgba(234, 88, 12, 0.2); border: 1px solid rgba(234, 88, 12, 0.5);
-      color: var(--safety-orange-light); padding: 0.25rem 0.6rem; border-radius: 0.5rem;
+      color: var(--safety-orange-light); padding: 0.28rem 0.65rem; border-radius: 0.5rem;
       font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
@@ -207,25 +226,25 @@
       color: #FED7AA;
     }
 
-    /* Floating WA & AI Chatbot */
+    /* Floating WA & AI Chatbot (positioned cleanly above bottom edge) */
     .float-wa {
-      position: fixed; bottom: 1.25rem; left: 1.25rem; z-index: 60;
-      background: #16A34A; color: #fff; padding: 0.75rem 1.2rem;
-      border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      position: fixed; bottom: 1rem; left: 1rem; z-index: 60;
+      background: #16A34A; color: #fff; padding: 0.72rem 1.15rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem;
       box-shadow: 0 10px 25px rgba(22, 163, 74, 0.45);
-      display: flex; align-items: center; gap: 0.5rem;
+      display: inline-flex; align-items: center; gap: 0.45rem;
     }
     .ai-launcher {
-      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 60;
-      width: 64px; height: 64px; border-radius: 999px; cursor: pointer;
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 60;
+      width: 58px; height: 58px; border-radius: 999px; cursor: pointer;
       border: 2px solid var(--safety-orange); background: var(--slate-dark);
       box-shadow: 0 10px 28px rgba(234, 88, 12, 0.55); overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
     .ai-launcher img { width: 100%; height: 100%; object-fit: cover; }
     .chat-box {
-      position: fixed; bottom: 5.75rem; right: 1.25rem; z-index: 70;
-      width: min(360px, calc(100vw - 2.5rem)); max-height: 480px;
+      position: fixed; bottom: 5.25rem; right: 1rem; z-index: 70;
+      width: min(360px, calc(100vw - 2rem)); max-height: 490px;
       display: none; flex-direction: column; overflow: hidden;
       border: 1px solid var(--safety-orange);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
@@ -240,12 +259,13 @@
     .msg { padding: 0.65rem 0.85rem; border-radius: 0.75rem; font-size: 0.85rem; max-width: 88%; }
     .msg-bot { background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(234, 88, 12, 0.35); align-self: flex-start; }
     .msg-user { background: var(--safety-orange); color: #FFFFFF; font-weight: 600; align-self: flex-end; }
+    .chat-wa-bar { padding: 0.55rem 0.75rem; background: rgba(22, 163, 74, 0.16); border-top: 1px solid rgba(22, 163, 74, 0.35); text-align: center; }
     .chat-foot { display: flex; gap: 0.5rem; padding: 0.75rem; background: var(--slate-dark); border-top: 1px solid rgba(255, 255, 255, 0.1); }
     .chat-foot input { flex: 1; padding: 0.55rem 0.8rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); background: #1E293B; color: #fff; font-size: 0.85rem; outline: none; }
     .chat-foot button { padding: 0.55rem 0.9rem; border-radius: 0.5rem; background: var(--safety-orange); color: #FFFFFF; font-weight: 700; border: none; cursor: pointer; }
 
     /* Footer */
-    footer { background: #050810; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 3rem 0 5.5rem; font-size: 0.9rem; color: #94A3B8; }
+    footer { background: #050810; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 3rem 0 2rem; font-size: 0.9rem; color: #94A3B8; }
     footer a:hover { color: var(--safety-orange-light); }
   </style>
 
@@ -259,7 +279,15 @@
         "@id": "https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/#organization",
         "name": "PT Mitra Sentosa Rahardja (MSR Engineering)",
         "url": "https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/",
+        "logo": "https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/images/coring/logo-msr.webp",
         "image": "https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/images/coring/hero-coring-cutting-beton-msr.webp",
+        "telephone": "+6281213117488",
+        "sameAs": [
+          "https://www.mitsengineering.com",
+          "https://www.jasabongkarbeton.com",
+          "https://www.wiresawcutting.com",
+          "https://www.facebook.com/mitsengineering"
+        ],
         "description": "Kontraktor Spesialis Coring, Cutting, Bobok & Bongkar Struktur Beton/Baja (Industrial Demolition) menggunakan mesin Hilti & Wire Saw Cutting, layanan 24 jam, serta terima beli besi/baja bekas bongkaran.",
         "address": {
           "@type": "PostalAddress",
@@ -332,7 +360,9 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <div class="brand-badge">MSR</div>
+        <div class="brand-logo-wrap">
+          <img src="images/coring/logo-msr.webp" onerror="this.onerror=null;this.src='logo.png';" alt="Logo PT Mitra Sentosa Rahardja MSR Engineering" width="40" height="40" />
+        </div>
         <div>
           <div style="color:#FFFFFF;">MSR Engineering</div>
           <div style="font-size:0.7rem;color:var(--safety-orange-light);font-weight:700;">INDUSTRIAL DEMOLITION • 24 JAM</div>
@@ -344,8 +374,8 @@
         <a href="#solusi">QC &amp; Anti Retak</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#bridge" class="btn btn-orange" style="padding:0.6rem 1rem;font-size:0.85rem;">
-        Survei &amp; RAB Gratis
+      <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20mau%20survei%20%26%20hitung%20RAB%20gratis%20jasa%20coring%20cutting%20beton." target="_blank" rel="noopener noreferrer nofollow" class="btn btn-wa" style="padding:0.6rem 1rem;font-size:0.85rem;">
+        WA Survei &amp; RAB Gratis
       </a>
     </div>
   </header>
@@ -355,7 +385,8 @@
     <section class="hero">
       <div class="container">
         <div class="badge-pill">
-          <span>⚙️</span> HILTI &amp; WIRE SAW CUTTING • 24 JAM NONSTOP
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          HILTI &amp; WIRE SAW CUTTING • 24 JAM NONSTOP
         </div>
         <h1>
           Jasa Coring Cutting Beton <span class="text-gradient">Cikarang, Karawang, Bekasi &amp; Bandung</span>
@@ -364,11 +395,12 @@
           <strong>PT Mitra Sentosa Rahardja (MSR Engineering)</strong> adalah kontraktor spesialis <strong>coring, cutting, bobok &amp; bongkar struktur beton/baja (Industrial Demolition)</strong> untuk pabrik, warehouse, gedung, pondasi mesin, tambang, dan migas. Dilengkapi <strong>gratis survei &amp; hitung RAB</strong> serta <strong>terima beli besi/baja bekas bongkaran dengan harga tinggi</strong>.
         </p>
         <div class="cta-group">
-          <a href="#bridge" class="btn btn-orange">
-            📐 Minta Penawaran &amp; Survei Gratis
+          <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20minta%20penawaran%20harga%20%26%20survei%20gratis%20jasa%20coring%20cutting%20beton%20Cikarang%20Karawang." target="_blank" rel="noopener noreferrer nofollow" class="btn btn-wa">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WA Minta Penawaran &amp; Survei Gratis
           </a>
-          <a href="#pilar" class="btn btn-outline">
-            🏭 Lihat 5 Wilayah &amp; Pilar Layanan
+          <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20info%20Wire%20Saw%20Cutting%20%26%20bongkar%20beton%205%20wilayah%20industri." target="_blank" rel="noopener noreferrer nofollow" class="btn btn-orange">
+            WA Konsultasi Wire Saw &amp; Wilayah
           </a>
         </div>
 
@@ -400,32 +432,32 @@
         <p class="section-sub">Dirancang untuk menekan risiko struktur, mempercepat <em>shutdown</em> pabrik, dan mengoptimalkan anggaran proyek industri.</p>
         <div class="grid grid-3">
           <article class="glass card">
-            <div class="icon-box">⏱️</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
             <h3>Layanan Darurat &amp; Proyek 24 Jam Nonstop</h3>
             <p>Tim ahli berpengalaman siap siaga untuk <em>shutdown</em> pabrik, perbaikan darurat, dan percepatan jadwal konstruksi.</p>
           </article>
           <article class="glass card">
-            <div class="icon-box">🪚</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
             <h3>Mesin Hilti &amp; Wire Saw Cutting</h3>
             <p>Potongan presisi tinggi, minim getaran, dan rendah kebisingan untuk area operasional sensitif maupun struktur tebal.</p>
           </article>
           <article class="glass card">
-            <div class="icon-box">🏭</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
             <h3>Spesialis Industri &amp; Komersial</h3>
             <p>Berpengalaman pada pabrik, warehouse, gedung bertingkat, pondasi mesin berat, sektor tambang, dan migas.</p>
           </article>
           <article class="glass card">
-            <div class="icon-box">♻️</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/></svg></div>
             <h3>Pembelian Besi/Baja Bekas Harga Tinggi</h3>
             <p>Solusi hemat biaya proyek melalui pembelian material besi/baja bekas bongkaran secara transparan dan kompetitif.</p>
           </article>
           <article class="glass card">
-            <div class="icon-box">🗺️</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <h3>Koridor Jawa Barat &amp; Nasional</h3>
             <p>Jangkauan utama Cikarang, Karawang, Bekasi, dan Bandung Raya, siap mendukung proyek konstruksi ke seluruh Indonesia.</p>
           </article>
           <article class="glass card">
-            <div class="icon-box">📐</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
             <h3>Gratis Survei &amp; Hitung RAB</h3>
             <p>Estimasi biaya terukur berdasarkan gambar kerja atau foto lokasi sebelum eksekusi di lapangan.</p>
           </article>
@@ -479,8 +511,11 @@
               <span class="pillar-badge">PILAR 1 • NASIONAL</span>
             </div>
             <div class="pillar-body">
-              <h3>1. Jasa Coring, Cutting, Bobok &amp; Bongkar Beton</h3>
-              <p>Spesialis industri &amp; gedung untuk layanan utama skala koridor Jawa Barat dan proyek nasional.</p>
+              <div>
+                <h3>1. Jasa Coring, Cutting, Bobok &amp; Bongkar Beton</h3>
+                <p>Spesialis industri &amp; gedung untuk layanan utama skala koridor Jawa Barat dan proyek nasional.</p>
+              </div>
+              <a class="pillar-link-wa" href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20jasa%20coring%2C%20cutting%2C%20bobok%20%26%20bongkar%20beton%20industri." target="_blank" rel="noopener noreferrer nofollow">WA Jasa Coring &amp; Bongkar Beton &rarr;</a>
             </div>
           </article>
           <article class="glass card pillar-card">
@@ -489,8 +524,11 @@
               <span class="pillar-badge">PILAR 2 • CIKARANG</span>
             </div>
             <div class="pillar-body">
-              <h3>2. Jasa Coring &amp; Cutting Beton Cikarang</h3>
-              <p>Presisi tinggi tanpa merusak struktur di Kawasan Industri Jababeka, EJIP, MM2100, dan Delta Silicon.</p>
+              <div>
+                <h3>2. Jasa Coring &amp; Cutting Beton Cikarang</h3>
+                <p>Presisi tinggi tanpa merusak struktur di Kawasan Industri Jababeka, EJIP, MM2100, dan Delta Silicon.</p>
+              </div>
+              <a class="pillar-link-wa" href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20minta%20RAB%20coring%20%26%20cutting%20beton%20Cikarang%20Jababeka%20MM2100." target="_blank" rel="noopener noreferrer nofollow">WA Coring &amp; Cutting Cikarang &rarr;</a>
             </div>
           </article>
           <article class="glass card pillar-card">
@@ -499,8 +537,11 @@
               <span class="pillar-badge">PILAR 3 • KARAWANG</span>
             </div>
             <div class="pillar-body">
-              <h3>3. Jasa Bobok &amp; Bongkar Beton Karawang</h3>
-              <p>Solusi pabrik &amp; warehouse untuk Kawasan Industri KIIC, Suryacipta, dan KIM Karawang.</p>
+              <div>
+                <h3>3. Jasa Bobok &amp; Bongkar Beton Karawang</h3>
+                <p>Solusi pabrik &amp; warehouse untuk Kawasan Industri KIIC, Suryacipta, dan KIM Karawang.</p>
+              </div>
+              <a class="pillar-link-wa" href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20bobok%20%26%20bongkar%20beton%20Karawang%20KIIC%20Suryacipta." target="_blank" rel="noopener noreferrer nofollow">WA Bongkar Beton Karawang &rarr;</a>
             </div>
           </article>
           <article class="glass card pillar-card">
@@ -509,8 +550,11 @@
               <span class="pillar-badge">PILAR 4 • BEKASI</span>
             </div>
             <div class="pillar-body">
-              <h3>4. Jasa Bongkar &amp; Bobok Pondasi Beton Bekasi</h3>
-              <p>Alat berat &amp; <em>Wire Saw</em> untuk renovasi gedung, gudang, dan pabrik di seluruh area Bekasi.</p>
+              <div>
+                <h3>4. Jasa Bongkar &amp; Bobok Pondasi Beton Bekasi</h3>
+                <p>Alat berat &amp; <em>Wire Saw</em> untuk renovasi gedung, gudang, dan pabrik di seluruh area Bekasi.</p>
+              </div>
+              <a class="pillar-link-wa" href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20bongkar%20pondasi%20beton%20%26%20Wire%20Saw%20Bekasi." target="_blank" rel="noopener noreferrer nofollow">WA Bongkar Pondasi Bekasi &rarr;</a>
             </div>
           </article>
           <article class="glass card pillar-card">
@@ -519,25 +563,34 @@
               <span class="pillar-badge">PILAR 5 • BANDUNG</span>
             </div>
             <div class="pillar-body">
-              <h3>5. Coring, Cutting &amp; Bongkar Beton Bandung</h3>
-              <p>Cepat &amp; bergaransi untuk proyek konstruksi, infrastruktur, dan komersial Bandung Raya.</p>
+              <div>
+                <h3>5. Coring, Cutting &amp; Bongkar Beton Bandung</h3>
+                <p>Cepat &amp; bergaransi untuk proyek konstruksi, infrastruktur, dan komersial Bandung Raya.</p>
+              </div>
+              <a class="pillar-link-wa" href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20coring%20cutting%20beton%20Bandung%20Raya." target="_blank" rel="noopener noreferrer nofollow">WA Coring Cutting Bandung &rarr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- THE BRIDGE / PARAGRAF PENUTUP -->
+    <!-- THE BRIDGE / PARAGRAF PENUTUP & KANAL RESMI -->
     <section id="bridge" class="section-sm">
       <div class="container">
         <div class="glass-accent" style="padding:2rem;text-align:center;">
           <h2 class="section-title" style="margin-bottom:1rem;">Jadwalkan Survei &amp; Penawaran Hari Ini</h2>
-          <p style="color:#E2E8F0;max-width:860px;margin:0 auto 1.5rem;font-size:1.02rem;line-height:1.75;">
-            Jangan tunggu sampai jadwal proyek konstruksi atau renovasi pabrik Anda terhambat akibat keterbatasan alat dan tenaga kerja yang kurang berpengalaman. Konsultasikan kebutuhan teknis lapangan Anda bersama <strong>PT Mitra Sentosa Rahardja (MSR Engineering) - Spesialis Coring, Cutting &amp; Bongkar Beton</strong> untuk pengerjaan yang cepat, presisi, dan aman bagi struktur bangunan Anda. Klik sekarang di <a href="https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/" rel="dofollow" style="color:var(--safety-orange-light);font-weight:700;text-decoration:underline;">https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/</a> atau kirimkan gambar kerja Anda untuk mendapatkan penawaran harga terbaik dan survei lokasi hari ini!
+          <p style="color:#E2E8F0;max-width:860px;margin:0 auto 1.25rem;font-size:1.02rem;line-height:1.75;">
+            Jangan tunggu sampai jadwal proyek konstruksi atau renovasi pabrik Anda terhambat akibat keterbatasan alat dan tenaga kerja yang kurang berpengalaman. Konsultasikan kebutuhan teknis lapangan Anda bersama <strong>PT Mitra Sentosa Rahardja (MSR Engineering) - Spesialis Coring, Cutting &amp; Bongkar Beton</strong> untuk pengerjaan yang cepat, presisi, dan aman bagi struktur bangunan Anda. Klik sekarang di <a href="https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/" rel="dofollow" style="color:var(--safety-orange-light);font-weight:700;text-decoration:underline;">https://jasa-coring-cutting-bongkar-beton-cikarang-karawang.vercel.app/</a> atau hubungi WhatsApp <strong>6281213117488</strong> untuk mendapatkan penawaran harga terbaik dan survei lokasi hari ini!
           </p>
+          <div class="channel-list" style="margin-bottom:1.5rem;">
+            <a class="channel-pill" href="https://www.mitsengineering.com" rel="nofollow" target="_blank">www.mitsengineering.com</a>
+            <a class="channel-pill" href="https://www.jasabongkarbeton.com" rel="nofollow" target="_blank">www.jasabongkarbeton.com</a>
+            <a class="channel-pill" href="https://www.wiresawcutting.com" rel="nofollow" target="_blank">www.wiresawcutting.com</a>
+            <a class="channel-pill" href="https://www.facebook.com/mitsengineering" rel="nofollow" target="_blank">Facebook: mitsengineering</a>
+          </div>
           <div class="cta-group" style="justify-content:center;margin-bottom:0;">
-            <a href="#faq" class="btn btn-orange">Lihat FAQ Teknis</a>
-            <button type="button" onclick="toggleChat()" class="btn btn-slate">💬 Konsultasi via Tanya AI</button>
+            <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20mau%20jadwalkan%20survei%20lokasi%20%26%20hitung%20RAB%20coring%20bongkar%20beton." target="_blank" rel="noopener noreferrer nofollow" class="btn btn-wa">WA Jadwalkan Survei Gratis (0812-1311-7488)</a>
+            <button type="button" onclick="toggleChat()" class="btn btn-slate">Konsultasi via Tanya AI</button>
           </div>
         </div>
       </div>
@@ -552,7 +605,7 @@
         <div class="glass faq-item open">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Apakah bongkar beton di MSR Engineering aman dari retak struktur?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya. Kami menggunakan metode Diamond Core Drilling, mesin Hilti, dan Wire Saw Cutting yang presisi, minim getaran, serta rendah kebisingan untuk menjaga integritas struktur bangunan di sekitarnya.')">🔊 Dengarkan</button>
+            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya. Kami menggunakan metode Diamond Core Drilling, mesin Hilti, dan Wire Saw Cutting yang presisi, minim getaran, serta rendah kebisingan untuk menjaga integritas struktur bangunan di sekitarnya.')">Dengarkan</button>
           </div>
           <div class="faq-a">
             Ya. Penggunaan metode <em>Diamond Core Drilling</em>, mesin <strong>Hilti</strong>, dan <strong>Wire Saw Cutting</strong> meminimalkan getaran serta menjaga integritas struktur di sekitar titik kerja.
@@ -562,7 +615,7 @@
         <div class="glass faq-item">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Apakah tersedia gratis survei dan hitung RAB berdasarkan gambar kerja?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, kami menyediakan gratis survei dan hitung RAB berdasarkan gambar kerja atau foto lokasi untuk Cikarang, Karawang, Bekasi, Bandung Raya, hingga proyek nasional.')">🔊 Dengarkan</button>
+            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, kami menyediakan gratis survei dan hitung RAB berdasarkan gambar kerja atau foto lokasi untuk Cikarang, Karawang, Bekasi, Bandung Raya, hingga proyek nasional.')">Dengarkan</button>
           </div>
           <div class="faq-a">
             Ya, Anda bisa mengajukan <strong>gratis survei &amp; hitung RAB</strong> berdasarkan gambar kerja atau foto lokasi di koridor Cikarang, Karawang, Bekasi, Bandung Raya, maupun proyek nasional.
@@ -572,7 +625,7 @@
         <div class="glass faq-item">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Apakah melayani pembelian besi atau baja bekas bongkaran?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, PT Mitra Sentosa Rahardja melayani pembelian besi dan baja bekas bongkaran dengan harga tinggi sebagai solusi efisiensi biaya proyek.')">🔊 Dengarkan</button>
+            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, PT Mitra Sentosa Rahardja melayani pembelian besi dan baja bekas bongkaran dengan harga tinggi sebagai solusi efisiensi biaya proyek.')">Dengarkan</button>
           </div>
           <div class="faq-a">
             Ya, kami melayani <strong>pembelian besi/baja bekas bongkaran dengan harga tinggi</strong> untuk membantu menekan total biaya proyek Anda.
@@ -610,15 +663,19 @@
         <div>
           <div style="color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:0.5rem;">PT Mitra Sentosa Rahardja (MSR Engineering)</div>
           <p>Kontraktor Spesialis Coring, Cutting, Bobok &amp; Bongkar Struktur Beton/Baja (Industrial Demolition).</p>
+          <p style="margin-top:0.5rem;">WA Resmi: <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20ingin%20konsultasi%20jasa%20coring%20cutting%20beton." rel="nofollow" target="_blank" style="color:var(--safety-orange-light);font-weight:700;">+62 812-1311-7488</a></p>
         </div>
         <div>
-          <div style="color:#fff;font-weight:700;margin-bottom:0.5rem;">Kawasan Industri Utama</div>
+          <div style="color:#fff;font-weight:700;margin-bottom:0.5rem;">Website &amp; Sosial Media Resmi</div>
+          <p><a href="https://www.mitsengineering.com" rel="nofollow" target="_blank">www.mitsengineering.com</a></p>
+          <p><a href="https://www.jasabongkarbeton.com" rel="nofollow" target="_blank">www.jasabongkarbeton.com</a></p>
+          <p><a href="https://www.wiresawcutting.com" rel="nofollow" target="_blank">www.wiresawcutting.com</a></p>
+          <p><a href="https://www.facebook.com/mitsengineering" rel="nofollow" target="_blank">Facebook: mitsengineering</a></p>
+        </div>
+        <div>
+          <div style="color:#fff;font-weight:700;margin-bottom:0.5rem;">Kawasan Industri &amp; Koordinat</div>
           <p>Cikarang (Jababeka, EJIP, MM2100, Delta Silicon), Karawang (KIIC, Suryacipta, KIM), Bekasi &amp; Bandung Raya.</p>
-        </div>
-        <div>
-          <div style="color:#fff;font-weight:700;margin-bottom:0.5rem;">Koordinat &amp; Cakupan</div>
-          <p>Titik Strategis: -6.3006, 107.1485</p>
-          <p>Layanan 24 Jam Nonstop • Proyek Nasional</p>
+          <p>Titik Strategis: -6.3006, 107.1485 • 24 Jam Nonstop</p>
         </div>
       </div>
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:0.82rem;">
@@ -628,13 +685,14 @@
     </div>
   </footer>
 
-  <!-- FLOATING ACTION & AI CHATBOT -->
-  <a href="#bridge" class="float-wa">
-    <span>📐</span> Survei Gratis
+  <!-- FLOATING WHATSAPP & AI CHATBOT -->
+  <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20mau%20survei%20%26%20hitung%20RAB%20gratis%20coring%20bongkar%20beton." target="_blank" rel="noopener noreferrer nofollow" class="float-wa">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    WA Survei Gratis
   </a>
 
   <button type="button" class="ai-launcher" onclick="toggleChat()" aria-label="Tanya AI MSR Engineering">
-    <img src="https://dongkrakusaha.com/gambarbebas/1142920260706-035633_logo ai tanya ai.webp" alt="Logo Tanya AI MSR Engineering Industrial Demolition" width="64" height="64" loading="lazy" />
+    <img src="https://dongkrakusaha.com/gambarbebas/1142920260706-035633_logo ai tanya ai.webp" alt="Logo Tanya AI MSR Engineering Industrial Demolition" width="58" height="58" loading="lazy" />
   </button>
 
   <div class="glass chat-box" id="chatBox">
@@ -647,6 +705,9 @@
     </div>
     <div class="chat-body" id="chatBody">
       <div class="msg msg-bot">Halo! Saya asisten AI <strong>PT Mitra Sentosa Rahardja (MSR Engineering)</strong>. Silakan tanyakan metode <em>Diamond Core Drilling</em>, <em>Wire Saw</em>, estimasi RAB, atau pembelian besi/baja bekas bongkaran.</div>
+    </div>
+    <div class="chat-wa-bar">
+      <a href="https://wa.me/6281213117488?text=Halo%20MSR%20Engineering%2C%20saya%20butuh%20penawaran%20resmi%20coring%20cutting%20beton." target="_blank" rel="noopener noreferrer nofollow" style="color:#86EFAC;font-weight:700;font-size:0.82rem;">Langsung Chat WA 0812-1311-7488 &rarr;</a>
     </div>
     <form class="chat-foot" onsubmit="sendMsg(event)">
       <input type="text" id="chatInput" placeholder="Ketik pertanyaan coring / cutting..." autocomplete="off" />
@@ -676,6 +737,14 @@
       document.getElementById('chatBox').classList.toggle('open');
     }
 
+    function appendMsg(container, cls, text) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + cls;
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
     function sendMsg(e) {
       e.preventDefault();
       const input = document.getElementById('chatInput');
@@ -683,30 +752,20 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const uMsg = document.createElement('div');
-      uMsg.className = 'msg msg-user';
-      uMsg.textContent = text;
-      body.appendChild(uMsg);
+      appendMsg(body, 'msg-user', text);
       input.value = '';
-      body.scrollTop = body.scrollHeight;
 
       const q = text.toLowerCase();
-      let reply = 'Kami melayani coring, cutting, bobok & bongkar beton 24 jam dengan mesin Hilti & Wire Saw. Kirimkan gambar kerja atau foto lokasi untuk gratis survei & hitung RAB.';
+      let reply = 'Kami melayani coring, cutting, bobok & bongkar beton 24 jam dengan mesin Hilti & Wire Saw. Hubungi WA 6281213117488 untuk gratis survei & hitung RAB.';
       if (q.includes('besi') || q.includes('baja') || q.includes('bekas') || q.includes('scrap')) {
-        reply = 'Ya, MSR Engineering menerima pembelian besi/baja bekas bongkaran dengan harga tinggi sebagai solusi efisiensi biaya proyek Anda.';
+        reply = 'Ya, MSR Engineering menerima pembelian besi/baja bekas bongkaran dengan harga tinggi. Detailnya bisa langsung ke WA 6281213117488.';
       } else if (q.includes('retak') || q.includes('getar') || q.includes('wire saw') || q.includes('hilti')) {
         reply = 'Metode Diamond Core Drilling, Hilti, dan Wire Saw Cutting meminimalkan getaran serta menjaga integritas struktur di sekitarnya.';
       } else if (q.includes('harga') || q.includes('rab') || q.includes('survei') || q.includes('biaya')) {
-        reply = 'Gratis survei & hitung RAB berdasarkan gambar kerja atau foto lokasi untuk Cikarang, Karawang, Bekasi, Bandung Raya, dan proyek nasional.';
+        reply = 'Gratis survei & hitung RAB berdasarkan gambar kerja atau foto lokasi untuk Cikarang, Karawang, Bekasi, Bandung Raya, dan proyek nasional (WA 6281213117488).';
       }
 
-      setTimeout(() => {
-        const bMsg = document.createElement('div');
-        bMsg.className = 'msg msg-bot';
-        bMsg.textContent = reply;
-        body.appendChild(bMsg);
-        body.scrollTop = body.scrollHeight;
-      }, 350);
+      setTimeout(() => appendMsg(body, 'msg-bot', reply), 350);
     }
   </script>
 </body>
